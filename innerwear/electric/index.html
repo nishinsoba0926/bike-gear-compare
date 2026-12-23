@@ -95,6 +95,96 @@ footer .footnav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;font-wei
 .buy{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:8px}.buy .na{color:var(--muted);font-size:.85rem;font-weight:700}
 
 .buy a{display:block;background:var(--accent);color:#fff;text-decoration:none;font-weight:900;border-radius:10px;padding:10px 12px;text-align:center;line-height:1.4;overflow-wrap:anywhere}.buy a small{display:block;font-weight:700;font-size:.78rem;opacity:.92}
+/* responsive-20261223:start */
+/* Responsive overrides (2026-12-23): PC/smartphone readability.
+   Layered on top of the existing design; no markup/JS changes. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1,h2,h3,p,li,.notice,.gitem{overflow-wrap:break-word}
+.pcard h3,.navcard h3,td,th{overflow-wrap:anywhere}
+img{height:auto}
+.plist>*,.dgrid>*,.cards-grid>*,.guide>*,.grid>*,.cards>*,.fbar>*{min-width:0}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sitenav a,.season-switch a,.season-switch span,.hero-simple .meta a,.hero-simple .meta span{display:inline-flex;align-items:center;min-height:44px}
+.breadcrumb a{display:inline-flex;align-items:center;min-height:40px}
+footer .footnav a{display:inline-flex;align-items:center;min-height:44px}
+.navcard .go{display:inline-flex;align-items:center;min-height:44px}
+.chip button{min-width:36px;min-height:36px}
+.buy a{min-height:48px}
+.tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(min-width:760px){table{min-width:700px}}
+@media(min-width:560px) and (max-width:699px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){
+  .wrap{max-width:1160px;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .season-switch{max-width:1160px;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  section{margin-top:52px}
+  .plist{gap:16px}.pcard{padding:16px}
+  .dgrid{gap:18px}
+}
+@media(max-width:759px){
+  body{line-height:1.7}
+  .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  section{margin-top:34px}
+  .sec-head h2{font-size:1.3rem}
+  .sitehead .wrap{flex-direction:column;align-items:stretch;gap:8px;padding-top:12px;padding-bottom:12px}
+  .logo{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px}
+  .sitenav{margin-left:0;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
+  .sitenav::-webkit-scrollbar{display:none}
+  .sitenav a{flex:0 0 auto;white-space:nowrap;padding:8px 13px}
+  .season-switch{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:4px}
+  .season-switch::-webkit-scrollbar{display:none}
+  .season-switch a,.season-switch span{flex:0 0 auto;white-space:nowrap}
+  .breadcrumb{font-size:.82rem}
+  .breadcrumb .wrap{gap:2px 8px;padding-top:4px;padding-bottom:4px}
+  .hero-simple .wrap{padding-top:36px;padding-bottom:40px}
+  .hero-simple h1,.hero h1{font-size:clamp(1.65rem,7.5vw,2.2rem)}
+  .hero-simple .lead,.hero p.lead{font-size:.95rem}
+  .finder{margin-top:-18px}
+  .finder .box{padding:16px 14px 12px}
+  .filterbox{padding:14px}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .opt{min-height:48px;padding:9px 8px;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
+  .opt .cnt{font-size:.76rem;margin-left:4px}
+  .fbar{gap:8px}
+  .plist{gap:12px}
+  .pcard{padding:13px}
+  .pcard .pimg{height:150px}
+  .dgrid{gap:12px}
+  .grid{gap:10px}
+  .mini .ph img{height:120px}
+  .card .ph img{height:220px}
+  .card .body{padding:16px}
+  .buy{grid-template-columns:1fr}
+  .prices{gap:12px}
+  .quick .scene{min-width:0;flex-basis:100%}
+  .quick li{gap:4px 12px}
+  .quick .pick{min-height:44px}
+  .condchip{min-height:40px}
+  .sec-head select{min-height:44px;font-size:1rem}
+  .guide{gap:12px}
+  .gitem{padding:15px}
+  .faq details{padding:4px 15px}
+  .faq summary{min-height:48px}
+  .tablebox{border-radius:14px}
+  tbody tr{padding:13px 14px}
+  td{gap:8px;min-width:0}
+  td::before{flex:0 0 5.4em;font-size:.82rem}
+  .navcard{padding:16px}
+  .feature{padding:18px}
+  .cta{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%}
+  footer .footnav{gap:2px 14px}
+  .prbar{font-size:.75rem}
+}
+@media(max-width:400px){
+  .sec-head h2{font-size:1.22rem}
+  .sitenav a{padding:8px 11px;font-size:.88rem}
+  .pcard .pimg{height:138px}
+  td::before{flex-basis:4.8em}
+}
+@media (max-width:759px){.chip button{min-width:44px;min-height:44px}.breadcrumb a,.condchip{min-height:44px}.sitenav,.season-switch{mask-image:linear-gradient(to right,#000 92%,transparent 100%)}}
+/* responsive-20261223:end */
 </style></head><body>
 <div class="prbar"><div class="wrap"><span class="prtag">PR</span><span>このサイトには広告リンクが含まれます</span><span class="date">価格確認：2026年12月23日</span></div></div><header class="sitehead"><div class="wrap"><a class="logo" href="../../">バイク用品<span>比較</span></a><nav class="sitenav" aria-label="サイト内ナビゲーション"><a href="../../">トップ</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../rainwear/">レインウェア</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../pants/">ライディングパンツ</a><a href="../../bags/">バイク用バッグ</a><a href="../../helmets/">ヘルメット</a><a href="../../intercom/">インカム</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a></nav></div></header><nav class="breadcrumb" aria-label="パンくず"><div class="wrap"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">インナーウェア</a><span aria-hidden="true">›</span><span aria-current="page">電熱インナーウェア</span></div></nav><main><div class="hero-simple"><div class="wrap"><p class="kicker">ELECTRIC HEATED INNERWEAR</p>
 <h1>電熱インナーウェア比較</h1><p class="lead">ヒーターで直接温める電熱インナー16点。上半身用・下半身用・ベストと、12V・バッテリー・USBの給電方式で比べられます。電源が別売りの製品は、本体価格に電源代を加えた総額で比べてください。</p>
