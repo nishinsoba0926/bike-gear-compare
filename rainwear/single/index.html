@@ -188,6 +188,7 @@ footer .footnav a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media (max-width:759px){.chip button{min-width:44px;min-height:44px}.breadcrumb a,.condchip{min-height:44px}.sitenav,.season-switch{mask-image:linear-gradient(to right,#000 92%,transparent 100%)}}
 /* responsive-20261223:end */
+/* visitor-fix-20261223 */.opt:disabled{opacity:.38;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -197,12 +198,7 @@ footer .footnav a{display:inline-flex;align-items:center;min-height:44px}
   <span class="date">価格確認：2026年12月21日</span>
 </div></div><header class="sitehead"><div class="wrap">
   <a class="logo" href="../../">バイク用品<span>比較</span></a>
-  <nav class="sitenav" aria-label="サイト内ナビゲーション">
-    <a href="../../">トップ</a>
-    <a href="../../gloves/">ライディンググローブ</a>
-    <a href="../../jackets/">ライディングジャケット</a>
-    <a href="../../rainwear/">レインウェア</a>
-  </nav>
+  <nav class="sitenav" aria-label="サイト内ナビゲーション"><a href="../../">トップ</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../rainwear/">レインウェア</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../pants/">ライディングパンツ</a><a href="../../bags/">バイク用バッグ</a><a href="../../helmets/">ヘルメット</a><a href="../../intercom/">インカム</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a></nav>
 </div></header>
 <nav class="breadcrumb" aria-label="パンくず"><div class="wrap">
   <a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">レインウェア</a><span aria-hidden="true">›</span><span aria-current="page">ジャケット・パンツ単体</span>
@@ -280,14 +276,7 @@ footer .footnav a{display:inline-flex;align-items:center;min-height:44px}
 </main>
 <footer>
   <div class="wrap">
-    <nav class="footnav" aria-label="フッターナビゲーション">
-      <a href="../../">トップ</a>
-      <a href="../../gloves/">ライディンググローブ</a>
-      <a href="../../jackets/">ライディングジャケット</a>
-      <a href="../../rainwear/">レインウェア</a>
-      <a href="../../rainwear/set/">上下セット比較</a>
-      <a href="../../rainwear/single/">ジャケット・パンツ単体比較</a>
-    </nav>
+    <nav class="footnav" aria-label="フッターナビゲーション"><a href="../../">トップ</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../rainwear/">レインウェア</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../pants/">ライディングパンツ</a><a href="../../bags/">バイク用バッグ</a><a href="../../helmets/">ヘルメット</a><a href="../../intercom/">インカム</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a><a href="../../rainwear/set/">上下セット比較</a><a href="../../rainwear/single/">ジャケット・パンツ単体比較</a></nav>
     <p><span class="prtag">PR</span> このサイトには広告リンクが含まれます。</p>
     <p>価格は2026年12月21日確認時点の価格です。最新の価格・在庫・仕様は、購入前に各商品ページでご確認ください。レインウェアにはプロテクターは付いていません。</p>
     <p>バイク用品比較</p>
@@ -315,19 +304,19 @@ function countWith(mut){const save={form:state.form,usage:state.usage,budget:sta
 function renderOpts(){
   if($("formOpts")) $("formOpts").innerHTML = FORMS.map(([k,l])=>{
     const n = countWith(()=>{state.form = state.form===k ? null : k;});
-    return `<button type="button" class="opt" data-form="${k}" aria-pressed="${state.form===k}">${l}<span class="cnt">${n}点</span></button>`;
+    return `<button type="button" class="opt" data-form="${k}" aria-pressed="${state.form===k}"${n===0&&state.form!==k?" disabled":""}>${l}<span class="cnt">${n}点</span></button>`;
   }).join("");
   $("usageOpts").innerHTML = USAGES.map(([k,l])=>{
     const n = countWith(()=>{state.usage = state.usage===k ? null : k;});
-    return `<button type="button" class="opt" data-usage="${k}" aria-pressed="${state.usage===k}">${l}<span class="cnt">${n}点</span></button>`;
+    return `<button type="button" class="opt" data-usage="${k}" aria-pressed="${state.usage===k}"${n===0&&state.usage!==k?" disabled":""}>${l}<span class="cnt">${n}点</span></button>`;
   }).join("");
   $("budgetOpts").innerHTML = BUDGETS.map((b,i)=>{
     const n = countWith(()=>{state.budget = state.budget===i ? null : i;});
-    return `<button type="button" class="opt" data-budget="${i}" aria-pressed="${state.budget===i}">${b[2]}<span class="cnt">${n}点</span></button>`;
+    return `<button type="button" class="opt" data-budget="${i}" aria-pressed="${state.budget===i}"${n===0&&state.budget!==i?" disabled":""}>${b[2]}<span class="cnt">${n}点</span></button>`;
   }).join("");
   $("featureOpts").innerHTML = FEATURES.map(([k,l])=>{
     const n = countWith(()=>{state.features.has(k) ? state.features.delete(k) : state.features.add(k);});
-    return `<button type="button" class="opt" data-feature="${k}" aria-pressed="${state.features.has(k)}">${l}<span class="cnt">${n}点</span></button>`;
+    return `<button type="button" class="opt" data-feature="${k}" aria-pressed="${state.features.has(k)}"${n===0&&!state.features.has(k)?" disabled":""}>${l}<span class="cnt">${n}点</span></button>`;
   }).join("");
 }
 function renderChips(){
@@ -354,8 +343,8 @@ function render(){
   $("plist").innerHTML = list.map(p=>card(p,false)).join("");
   $("emptyBox").hidden = list.length>0;
   const noFilter = !state.form && !state.usage && state.budget===null && state.features.size===0;
-  const top = noFilter ? PRODUCTS.filter(p=>p.rec).slice(0,5) : list.slice(0,5);
-  $("detailNote").textContent = noFilter ? "おすすめ5点を詳しく表示しています。条件を選ぶと、候補のうち上位5点に切り替わります。" : (list.length>5 ? `条件に合う${list.length}点のうち、上位5点を詳しく表示しています。` : `条件に合う${list.length}点を詳しく表示しています。`);
+  const top = noFilter ? PRODUCTS.filter(p=>p.rec).slice(0,5) : list.slice().sort((a,b)=>((b.rec?1:0)-(a.rec?1:0))||(a.price-b.price)).slice(0,5);
+  $("detailNote").textContent = noFilter ? "おすすめ5点を詳しく表示しています。条件を選ぶと、候補のうちおすすめ優先・価格の安い順で5点に切り替わります。" : (list.length>5 ? `条件に合う${list.length}点のうち、おすすめ優先・価格の安い順で5点を詳しく表示しています。` : `条件に合う${list.length}点を詳しく表示しています。`);
   $("dgrid").innerHTML = top.map(p=>card(p,true)).join("");
   $("tbody").innerHTML = top.map(p=>`<tr><th>${esc(p.name)}</th><td data-label="メーカー">${esc(p.brand)}</td><td data-label="形態">${esc(p.formText)}</td><td data-label="価格">${esc(p.priceText)}</td><td data-label="耐水圧・透湿性">${esc(p.spec)}</td><td data-label="購入"><div class="buy">${buyHtml(p)}</div></td></tr>`).join("");
 }
