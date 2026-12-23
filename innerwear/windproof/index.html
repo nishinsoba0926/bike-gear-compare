@@ -185,6 +185,7 @@ footer .footnav a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media (max-width:759px){.chip button{min-width:44px;min-height:44px}.breadcrumb a,.condchip{min-height:44px}.sitenav,.season-switch{mask-image:linear-gradient(to right,#000 92%,transparent 100%)}}
 /* responsive-20261223:end */
+/* visitor-fix-20261223 */.opt:disabled{opacity:.38;cursor:not-allowed}
 </style></head><body>
 <div class="prbar"><div class="wrap"><span class="prtag">PR</span><span>このサイトには広告リンクが含まれます</span><span class="date">価格確認：2026年12月23日</span></div></div><header class="sitehead"><div class="wrap"><a class="logo" href="../../">バイク用品<span>比較</span></a><nav class="sitenav" aria-label="サイト内ナビゲーション"><a href="../../">トップ</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../rainwear/">レインウェア</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../pants/">ライディングパンツ</a><a href="../../bags/">バイク用バッグ</a><a href="../../helmets/">ヘルメット</a><a href="../../intercom/">インカム</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a></nav></div></header><nav class="breadcrumb" aria-label="パンくず"><div class="wrap"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">インナーウェア</a><span aria-hidden="true">›</span><span aria-current="page">防風インナーウェア</span></div></nav><main><div class="hero-simple"><div class="wrap"><p class="kicker">WINDPROOF INNERWEAR</p>
 <h1>防風インナーウェア比較</h1><p class="lead">ジャケットの下で風の侵入を抑える防風インナー20点。上半身用・下半身用・上下一体を、部位・予算・重視ポイントで比べられます。</p>
@@ -227,9 +228,9 @@ function matches(p){
 }
 function countWith(mut){const save={usage:state.usage,budget:state.budget,features:new Set(state.features)};mut();const n=PRODUCTS.filter(matches).length;state.usage=save.usage;state.budget=save.budget;state.features=save.features;return n;}
 function renderOpts(){
-  $("usageOpts").innerHTML=USAGES.map(([k,l])=>{const n=countWith(()=>{state.usage=state.usage===k?null:k;});return `<button type="button" class="opt" data-usage="${k}" aria-pressed="${state.usage===k}">${l}<span class="cnt">${n}点</span></button>`;}).join("");
-  $("budgetOpts").innerHTML=BUDGETS.map((b,i)=>{const n=countWith(()=>{state.budget=state.budget===i?null:i;});return `<button type="button" class="opt" data-budget="${i}" aria-pressed="${state.budget===i}">${b[2]}<span class="cnt">${n}点</span></button>`;}).join("");
-  $("featureOpts").innerHTML=FEATURES.map(([k,l])=>{const n=countWith(()=>{state.features.has(k)?state.features.delete(k):state.features.add(k);});return `<button type="button" class="opt" data-feature="${k}" aria-pressed="${state.features.has(k)}">${l}<span class="cnt">${n}点</span></button>`;}).join("");
+  $("usageOpts").innerHTML=USAGES.map(([k,l])=>{const n=countWith(()=>{state.usage=state.usage===k?null:k;});return `<button type="button" class="opt" data-usage="${k}" aria-pressed="${state.usage===k}"${n===0&&state.usage!==k?" disabled":""}>${l}<span class="cnt">${n}点</span></button>`;}).join("");
+  $("budgetOpts").innerHTML=BUDGETS.map((b,i)=>{const n=countWith(()=>{state.budget=state.budget===i?null:i;});return `<button type="button" class="opt" data-budget="${i}" aria-pressed="${state.budget===i}"${n===0&&state.budget!==i?" disabled":""}>${b[2]}<span class="cnt">${n}点</span></button>`;}).join("");
+  $("featureOpts").innerHTML=FEATURES.map(([k,l])=>{const n=countWith(()=>{state.features.has(k)?state.features.delete(k):state.features.add(k);});return `<button type="button" class="opt" data-feature="${k}" aria-pressed="${state.features.has(k)}"${n===0&&!state.features.has(k)?" disabled":""}>${l}<span class="cnt">${n}点</span></button>`;}).join("");
 }
 function renderChips(){
   const chips=[];
@@ -254,8 +255,8 @@ function render(){
   $("plist").innerHTML=list.map(p=>card(p,false)).join("");
   $("emptyBox").hidden=list.length>0;
   const noFilter=!state.usage&&state.budget===null&&state.features.size===0;
-  const top=noFilter?PRODUCTS.filter(p=>p.rec).slice(0,5):list.slice(0,5);
-  $("detailNote").textContent=noFilter?REC_REASON+" 条件を選ぶと、候補のうち上位5点に切り替わります。":(list.length>5?`条件に合う${list.length}点のうち、上位5点を詳しく表示しています。`:`条件に合う${list.length}点を詳しく表示しています。`);
+  const top=noFilter?PRODUCTS.filter(p=>p.rec).slice(0,5):list.slice().sort((a,b)=>((b.rec?1:0)-(a.rec?1:0))||(a.price-b.price)).slice(0,5);
+  $("detailNote").textContent=noFilter?REC_REASON+" 条件を選ぶと、候補のうちおすすめ優先・価格の安い順で5点に切り替わります。":(list.length>5?`条件に合う${list.length}点のうち、おすすめ優先・価格の安い順で5点を詳しく表示しています。`:`条件に合う${list.length}点を詳しく表示しています。`);
   $("dgrid").innerHTML=top.map(p=>card(p,true)).join("");
   $("tbody").innerHTML=top.map(p=>`<tr><th>${esc(p.name)}</th><td data-label="メーカー">${esc(p.brand)}</td><td data-label="部位">${esc(p.usages.map(u=>USAGE_LABELS[u]||u).join("・"))}</td><td data-label="価格">${esc(p.priceText)}</td><td data-label="タイプ">${esc(p.spec)}</td><td data-label="購入"><div class="buy">${buyHtml(p)}</div></td></tr>`).join("");
 }
