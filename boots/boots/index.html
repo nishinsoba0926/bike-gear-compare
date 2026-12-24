@@ -372,7 +372,8 @@ footer a{color:var(--accent)}
   .navcard:hover,.pcard:hover,.mini:hover,.buy a:hover{transform:none}
 }
 /* theme-20261224:end */
-</style></head><body>
+</style><!-- simplify-detail-20261224 -->
+</head><body>
 <div class="prbar"><div class="wrap"><span class="prtag">PR</span><span>このサイトには広告リンクが含まれます</span><span class="date">価格確認：2026年12月22日</span></div></div><header class="sitehead"><div class="wrap"><a class="logo" href="../../">バイク用品<span>比較</span></a><nav class="sitenav" aria-label="サイト内ナビゲーション"><a href="../../">トップ</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../rainwear/">レインウェア</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../pants/">ライディングパンツ</a><a href="../../bags/">バイク用バッグ</a><a href="../../helmets/">ヘルメット</a><a href="../../intercom/">インカム</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a></nav></div></header>
 <nav class="breadcrumb" aria-label="パンくず"><div class="wrap"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">ブーツ・シューズ</a><span aria-hidden="true">›</span><span aria-current="page">ブーツ</span></div></nav>
 <main><div class="hero-simple"><div class="wrap"><p class="kicker">RIDING BOOTS</p><h1>ライディングブーツ比較</h1><p class="lead">くるぶしまで覆うブーツ15点。防水の種類（GORE-TEX／透湿防水／防水フィルム／非防水）を区別して、使い方と予算で絞り込めます。</p>
@@ -387,9 +388,8 @@ footer a{color:var(--accent)}
 </div></section>
 <section aria-label="候補一覧"><div class="sec-head"><span class="en">CANDIDATES</span><h2>候補一覧</h2><p id="listNote">全15点を表示しています。</p></div>
 <div class="plist" id="plist"></div><div class="empty" id="emptyBox" hidden>条件に合う候補がありません。予算を広げるか、重視ポイントを減らしてみてください。</div></section>
-<section aria-label="詳しい比較"><div class="sec-head"><span class="en">DETAIL</span><h2>詳しい比較</h2><p id="detailNote">おすすめ5点を詳しく表示します。</p></div><div class="dgrid" id="dgrid"></div></section>
-<section aria-label="比較表"><div class="sec-head"><span class="en">TABLE</span><h2>比較表</h2></div>
-<div class="tablebox"><table><thead><tr><th>商品</th><th>メーカー</th><th>形態</th><th>価格</th><th>防水・仕様</th><th>購入</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
+<section aria-label="比較表"><div class="sec-head"><span class="en">TABLE</span><h2>比較表</h2><p id="tableNote">条件を選んで5点以下に絞ると、ここにスペックの比較表が表示されます。</p></div>
+<div class="tablebox" id="tableBox" hidden><table><thead><tr><th>商品</th><th>メーカー</th><th>形態</th><th>価格</th><th>防水・仕様</th><th>購入</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
 <section aria-label="選び方ガイド"><div class="sec-head"><span class="en">GUIDE</span><h2>ブーツの選び方</h2></div><div class="guide"><div class="gitem"><h3><span class="n">01</span>防水の種類を区別する</h3><p><b>GORE-TEX</b>、<b>透湿防水</b>、<b>防水フィルム（完全防水ではない）</b>、<b>非防水</b>は別物です。撥水と防水も混同しないでください。</p></div>
 <div class="gitem"><h3><span class="n">02</span>丈とパンツの重なり</h3><p>ブーツの丈とライディングパンツの裾の重なりで、雨の入りやすさと動きやすさが変わります。座った姿勢でも確認してください。</p></div>
 <div class="gitem"><h3><span class="n">03</span>サイズは靴下と足幅で</h3><p>普段の靴のサイズだけで決めず、<b>バイク用ソックスを履いた状態</b>の足長・足幅と、メーカーのサイズ表を合わせてください。</p></div>
@@ -440,22 +440,23 @@ function buyHtml(p){
   if(!p.shops || !p.shops.length) return `<span class="na">販売ページは準備中</span>`;
   return p.shops.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${esc(s.label)}で見る<small>${s.price==null?"最新価格を確認":s.price.toLocaleString("ja-JP")+"円"}（12/22時点）</small></a>`).join("");
 }
-function card(p, detail){
+function card(p){
   const tags=[p.formText].concat(p.features.map(f=>FEATURE_LABELS[f]||f)).map(t=>`<span>${esc(t)}</span>`).join("");
-  return `<article class="pcard">${p.img?`<img class="pimg" src="${p.img}" alt="${esc(p.brand+" "+p.name)}" loading="lazy">`:`<div class="ph">${esc(p.brand)}<br>商品写真（準備中）</div>`}<span class="brand">${esc(p.brand)}${p.rec?' <span class="tag live">おすすめ</span>':""}</span><h3>${esc(p.name)}</h3><span class="price">${esc(p.priceText)}</span><p style="margin:0;color:var(--muted);font-size:.9rem">${esc(p.spec)}</p>${detail?`<p style="margin:0;color:var(--muted);font-size:.92rem">${esc(p.note)}</p>`:""}<div class="tags">${tags}</div><div class="buy">${buyHtml(p)}</div></article>`;
+  return `<article class="pcard">${p.img?`<img class="pimg" src="${p.img}" alt="${esc(p.brand+" "+p.name)}" loading="lazy">`:`<div class="ph">${esc(p.brand)}<br>商品写真（準備中）</div>`}<span class="brand">${esc(p.brand)}${p.rec?' <span class="tag live">おすすめ</span>':""}</span><h3>${esc(p.name)}</h3><span class="price">${esc(p.priceText)}</span><p style="margin:0;color:var(--muted);font-size:.9rem">${esc(p.spec)}</p>${p.note&&p.note!==p.spec?`<p style="margin:0;color:var(--muted);font-size:.92rem">${esc(p.note)}</p>`:""}<div class="tags">${tags}</div><div class="buy">${buyHtml(p)}</div></article>`;
 }
 function render(){
   renderOpts(); renderChips();
   const list=PRODUCTS.filter(matches);
   $("candCount").textContent=list.length;
   $("listNote").textContent=`条件に合う${list.length}点を表示しています（全${PRODUCTS.length}点中）。`;
-  $("plist").innerHTML=list.map(p=>card(p,false)).join("");
+  $("plist").innerHTML=list.map(p=>card(p)).join("");
   $("emptyBox").hidden=list.length>0;
   const noFilter=!state.usage && state.budget===null && state.features.size===0;
-  const top=noFilter?PRODUCTS.filter(p=>p.rec).slice(0,5):list.slice().sort((a,b)=>((b.rec?1:0)-(a.rec?1:0))||(a.price-b.price)).slice(0,5);
-  $("detailNote").textContent=noFilter?"おすすめ5点を詳しく表示しています。条件を選ぶと、候補のうちおすすめ優先・価格の安い順で5点に切り替わります。":(list.length>5?`条件に合う${list.length}点のうち、おすすめ優先・価格の安い順で5点を詳しく表示しています。`:`条件に合う${list.length}点を詳しく表示しています。`);
-  $("dgrid").innerHTML=top.map(p=>card(p,true)).join("");
-  $("tbody").innerHTML=top.map(p=>`<tr><th>${esc(p.name)}</th><td data-label="メーカー">${esc(p.brand)}</td><td data-label="形態">${esc(p.formText)}</td><td data-label="価格">${esc(p.priceText)}</td><td data-label="防水・仕様">${esc(p.spec)}</td><td data-label="購入"><div class="buy">${buyHtml(p)}</div></td></tr>`).join("");
+const showTable=list.length>0&&list.length<=5;
+const top=showTable?list.slice().sort((a,b)=>((b.rec?1:0)-(a.rec?1:0))||(a.price-b.price)):[];
+$("tableNote").textContent=list.length===0?"条件に合う候補がありません。条件をゆるめて5点以下になると、ここに比較表が表示されます。":showTable?`条件に合う${list.length}点を横並びで比べられます。購入は候補一覧と比較表のどちらからでもどうぞ。`:`現在${list.length}点です。条件を選んで5点以下に絞ると、ここにスペックの比較表が表示されます。`;
+$("tableBox").hidden=!showTable;
+$("tbody").innerHTML=top.map(p=>`<tr><th>${esc(p.name)}</th><td data-label="メーカー">${esc(p.brand)}</td><td data-label="形態">${esc(p.formText)}</td><td data-label="価格">${esc(p.priceText)}</td><td data-label="防水・仕様">${esc(p.spec)}</td><td data-label="購入"><div class="buy">${buyHtml(p)}</div></td></tr>`).join("");
 }
 document.addEventListener("click",e=>{
   const u=e.target.closest("[data-usage]"),b=e.target.closest("[data-budget]"),f=e.target.closest("[data-feature]"),c=e.target.closest("[data-chip]");
