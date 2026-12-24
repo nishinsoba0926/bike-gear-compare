@@ -167,6 +167,7 @@ section{margin-top:44px}
 .buy a small{font-weight:700;font-size:.78rem;opacity:.85}
 .buy .amz{background:var(--amazon);color:var(--amazon-ink)}
 .buy .rak{background:var(--rakuten);color:var(--rakuten-ink)}
+.buy .yah{background:var(--yahoo);color:var(--yahoo-ink)}
 .buy .other{background:var(--navy);color:#fff}
 .buy .na{display:block;text-align:center;font-weight:900;border-radius:12px;padding:12px 8px;background:var(--chip);color:var(--muted)}
 .buy .na small{display:block;font-weight:700;font-size:.78rem}
@@ -390,7 +391,7 @@ footer .footnav a{display:inline-flex;align-items:center;min-height:44px}
   --navy:#33475b;--charcoal:#3d4a57;--chip:#fdeadd;
   --good:#14663f;--warn:#855200;
   --amazon:#f2a93b;--amazon-ink:#2a1a02;
-  --rakuten:#bf0000;--rakuten-ink:#ffffff;
+  --rakuten:#bf0000;--rakuten-ink:#ffffff;   --yahoo:#6001d2;--yahoo-ink:#ffffff;
   --shadow:0 6px 22px rgba(180,120,80,.10);
   --shadow-lift:0 14px 34px rgba(180,120,80,.18);
 }
@@ -519,8 +520,10 @@ select:focus-visible,input:focus-visible{
 .buy a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(180,120,80,.22);filter:brightness(1.04)}
 .buy a[href*="amazon."]{background:var(--amazon);color:var(--amazon-ink)}
 .buy a[href*="rakuten."]{background:var(--rakuten);color:var(--rakuten-ink)}
+.buy a[href*="shopping.yahoo."]{background:var(--yahoo);color:var(--yahoo-ink)}
 .buy .amz{background:var(--amazon);color:var(--amazon-ink)}
 .buy .rak{background:var(--rakuten);color:var(--rakuten-ink)}
+.buy .yah{background:var(--yahoo);color:var(--yahoo-ink)}
 .buy .other{background:#5b7a99;color:#fff}
 .buy .na{background:var(--chip);color:var(--muted);border-radius:16px}
 /* Candidate-list buy buttons: compact, side by side when space allows */
@@ -837,6 +840,7 @@ footer a{color:var(--accent)}
      caution:"完全防水ではないと販売店が説明。長時間の雨ではレインウェア併用を。",
      amazon:{url:"https://www.amazon.co.jp/dp/B015FM44BS", price:4830},
      rakuten:{url:"https://item.rakuten.co.jp/jline/kmn-grv-801/", price:4970},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/jline/gk-801.html", price:4860},
      spec:{water:"○ HiPORA（完全防水ではない）", warm:"中綿入り", cuff:"—", protect:"拳（ソフト）・指・掌", touch:"○"},
      use:["commute","rain"], feat:["touch"]},
 
@@ -852,6 +856,7 @@ footer a{color:var(--accent)}
      caution:"スマホ操作の表示なし。防水フィルムは年数や使い方で傷むことがあるとの注意書きあり。",
      amazon:{url:"https://www.amazon.co.jp/dp/B0CGKM5QGW", price:4032},
      rakuten:{url:"https://item.rakuten.co.jp/webike-rb/25866310/", price:3780},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/moto-zoa/itm0015834121.html", price:4028},
      spec:{water:"○ 防風防水透湿フィルム", warm:"シンサレート", cuff:"ロング", protect:"拳（ハード）", touch:"表示なし"},
      use:["commute","touring","rain"], feat:["long","protect"]},
 
@@ -882,6 +887,7 @@ footer a{color:var(--accent)}
      caution:"完全防水ではないと販売店が説明。スマホ操作は画面フィルムにより反応しづらい場合あり。",
      amazon:{url:"https://www.amazon.co.jp/dp/B0FMXXQR9G", price:6452},
      rakuten:{url:"https://item.rakuten.co.jp/jline/gk-861", price:6060},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/jline/gk-861.html", price:5360},
      spec:{water:"○ HiPORA（完全防水ではない）", warm:"中綿入り", cuff:"—", protect:"拳（CEレベル2）・掌", touch:"○"},
      use:["commute","touring","rain"], feat:["touch","protect","leather"]},
 
@@ -897,6 +903,7 @@ footer a{color:var(--accent)}
      caution:"価格はグローブのみで電源は別売。総額で比べること。低温やけどにも注意し、熱いと感じたら段を下げる。",
      amazon:{url:"https://www.amazon.co.jp/dp/B07H4CFJ29", price:12729, note:"本体のみ・電源別売"},
      rakuten:{url:"https://item.rakuten.co.jp/jline/10005558/", price:11157, note:"本体のみ・電源別売"},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/hirochi/4573325737808.html", price:11726},
      spec:{water:"透湿防水素材（長時間の雨はレインウェア推奨）", warm:"中綿＋ヒーター（電源別売）", cuff:"ロング寄り", protect:"拳・指・掌", touch:"○"},
      use:["touring","cold"], feat:["touch","long","heated"]},
 
@@ -912,6 +919,7 @@ footer a{color:var(--accent)}
      caution:"完全防水ではないと販売店が明記。長時間の雨ではレインウェア併用を。スマホ反応は保護フィルムにより弱い場合あり。",
      amazon:{url:"https://www.amazon.co.jp/dp/B0BC8RQ1PK", price:5759},
      rakuten:{url:"https://item.rakuten.co.jp/jline/gk-834-beig/", price:5812},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/jline/gk-834.html", price:5610},
      spec:{water:"○ HiPORA（完全防水ではない）", warm:"中綿入り", cuff:"ショート", protect:"拳（ラバー）・指・掌", touch:"○"},
      use:["commute","rain"], feat:["touch","protect"]},
 
@@ -927,6 +935,7 @@ footer a{color:var(--accent)}
      caution:"完全防水ではない。長い雨ではレインウェアの併用が勧められている。",
      amazon:{url:"https://www.amazon.co.jp/dp/B075GRHGX1", price:5305},
      rakuten:{url:"https://item.rakuten.co.jp/jline/10005306/", price:5431},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/jline/gk-818.html", price:5280},
      spec:{water:"○ HiPORA（完全防水ではない）", warm:"中綿入り", cuff:"ショート", protect:"拳（内蔵）・指・掌", touch:"○"},
      use:["commute","rain"], feat:["touch","protect"]},
 
@@ -942,6 +951,7 @@ footer a{color:var(--accent)}
      caution:"入口がやや狭いとの声あり。サイズは試着か手囲い確認を。",
      amazon:{url:"https://www.amazon.co.jp/dp/B0FMXK8MMT", price:6662},
      rakuten:{url:"https://item.rakuten.co.jp/jline/gk-859/", price:6312},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/jline/gk-859.html", price:5600},
      spec:{water:"○ HiPORA", warm:"3Mシンサレート", cuff:"リブニット内袖", protect:"拳・掌スライダー", touch:"○ 親指・人差し指"},
      use:["commute","touring","rain","cold"], feat:["touch","protect"]},
 
@@ -957,6 +967,7 @@ footer a{color:var(--accent)}
      caution:"防水フィルムは経年劣化・使用状況で傷む場合があるとの注意書きあり。ショート丈のため袖口の重なり確認を。",
      amazon:{url:"https://www.amazon.co.jp/dp/B09D2TBD2S", price:6154},
      rakuten:{url:"https://item.rakuten.co.jp/kumakishop/22157/", price:6290},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/moto-zoa/itm0015790283.html", price:5578},
      spec:{water:"○ 防風防水透湿フィルム", warm:"中綿入り", cuff:"ショート", protect:"拳（カーボン）・掌", touch:"○"},
      use:["commute","touring","rain"], feat:["touch","protect","leather"]},
 
@@ -972,6 +983,7 @@ footer a{color:var(--accent)}
      caution:"硬いプロテクターの表示なし。防水フィルムは経年劣化で傷む場合があるとの注意書きあり。",
      amazon:{url:"https://www.amazon.co.jp/dp/B0B73TPSGT", price:6872},
      rakuten:{url:"https://item.rakuten.co.jp/webike-rb/25569474/", price:6483},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/occrooms/d29207.html", price:7126},
      spec:{water:"○ 防風防水透湿フィルム", warm:"中間層＋ボア起毛", cuff:"ロング", protect:"表示なし", touch:"○"},
      use:["touring","rain","cold"], feat:["touch","long","leather"]},
 
@@ -987,6 +999,7 @@ footer a{color:var(--accent)}
      caution:"厚手で細かいレバー操作には向きにくい。プロテクター・スマホ操作の表示なし。楽天の出品は欠品中表示があったため納期確認を。",
      amazon:{url:"https://www.amazon.co.jp/dp/B003RNTGXE", price:3160},
      rakuten:{url:"https://item.rakuten.co.jp/moto-zoa/itm0015438509/", price:2944, note:"+送料638円"},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/moto-jam/1409157105.html", price:3366},
      spec:{water:"○ ネオプレン（販売店は完全防水と記載）", warm:"ネオプレン4mm", cuff:"—", protect:"表示なし", touch:"表示なし"},
      use:["commute","rain"], feat:[]},
 
@@ -1002,6 +1015,7 @@ footer a{color:var(--accent)}
      caution:"Amazonの価格は確認時点で表示を確定できなかったため、商品ページで最新価格を確認を。楽天も出品により価格差が大きい。",
      amazon:{url:"https://www.amazon.co.jp/dp/B0D229K9RD", price:null},
      rakuten:{url:"https://item.rakuten.co.jp/bikeseven/rst664-bk/", price:9504},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/webike02/26190126.html", price:9715},
      spec:{water:"○ DRYMASTER", warm:"中綿入り", cuff:"—", protect:"拳・掌（カーボン）", touch:"○"},
      use:["touring","rain","cold"], feat:["touch","protect","women"]},
 
@@ -1017,6 +1031,7 @@ footer a{color:var(--accent)}
      caution:"電源は別売（バッテリーセット希望小売14,080円／車両ケーブル6,930円）。本体だけで温まらないため、電源の在庫と総額を先に確認を。",
      amazon:{url:"https://www.amazon.co.jp/dp/B0HCVQ23DL", price:17000, note:"本体のみ・電源別売"},
      rakuten:{url:"https://item.rakuten.co.jp/cycle-world/asu-taichi-rst665-202609-32/", price:15115, note:"本体のみ・電源別売"},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/cycle-world/asu-taichi-rst665-202609-32.html", price:15975},
      spec:{water:"○ DRYMASTER", warm:"中綿＋ヒーター（電源別売）", cuff:"ロング", protect:"拳（ソフト）・フォーム", touch:"○ 3本指"},
      use:["touring","rain","cold"], feat:["touch","long","women","heated"]},
 
@@ -1032,6 +1047,7 @@ footer a{color:var(--accent)}
      caution:"楽天直営出品は店舗在庫併売で、欠品でも注文できる状態があり得ると明記。在庫確認を。",
      amazon:{url:"https://www.amazon.co.jp/dp/B0CHM92N5W", price:7600},
      rakuten:{url:"https://item.rakuten.co.jp/rough-and-road/rr8660bk/", price:8800},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/cycle-world/roughandroad-rr8660-202610-32.html", price:7791},
      spec:{water:"○ HIPORA", warm:"プリマロフト＋ボア", cuff:"—", protect:"拳・指関節（ラバー）", touch:"○ 親指・人差し指"},
      use:["commute","touring","rain","cold"], feat:["touch","protect","women","leather"]},
 
@@ -1060,7 +1076,7 @@ footer a{color:var(--accent)}
      caution:"防滴仕様で、完全防水ではない。プロテクター・スマホ対応は要確認のため、重視する場合は販売ページで確認を。価格は送料別。",
      amazon:{url:null, price:null},
      rakuten:{url:"https://item.rakuten.co.jp/bikeveloce/gw319a/", price:1880, note:"送料770円"},
-     other:{label:"ヨドバシ", url:"https://www.yodobashi.com/product/100000001008028118/", price:1880, note:"送料無料"},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/bikeman4mini/le-4952652018666.html", price:1479},
      spec:{water:"防滴（完全防水ではない）", warm:"シンサレート", cuff:"—", protect:"表示なし", touch:"表示なし"},
      use:["commute"], feat:[]},
 
@@ -1075,7 +1091,8 @@ footer a{color:var(--accent)}
      caution:"価格はバッテリー・充電器込み。防水・プロテクター・スマホ対応の詳細は公式ページで確認を。",
      amazon:{url:null, price:null},
      rakuten:{url:null, price:null},
-     other:{label:"公式", url:"https://www.kushitani.co.jp/products/k5612.html", price:29700, note:"バッテリー・充電器付属"},
+     yahoo:{url:"https://store.shopping.yahoo.co.jp/moto-town/k-5612.html", price:null},
+     refPrice:29700, refNote:"公式価格・バッテリー・充電器付属",
      spec:{water:"表示なし", warm:"電熱（バッテリー付属）", cuff:"—", protect:"表示なし", touch:"表示なし"},
      use:["touring","cold"], feat:["heated"]},
 
@@ -1187,6 +1204,7 @@ footer a{color:var(--accent)}
     var prices = [];
     if (p.amazon.price != null) prices.push(p.amazon.price);
     if (p.rakuten.price != null) prices.push(p.rakuten.price + (p.id === "ridemitt003" ? 638 : 0));
+    if (p.yahoo && p.yahoo.price != null) prices.push(p.yahoo.price);
     if (p.other && p.other.price != null) prices.push(p.other.price);
     if (p.refPrice != null) prices.push(p.refPrice);
     return Math.min.apply(null, prices);
@@ -1370,6 +1388,7 @@ footer a{color:var(--accent)}
   }
   function buyHtml(p){
     var links = buyLink(p, "amazon", "Amazon", "amz") + buyLink(p, "rakuten", "楽天市場", "rak") +
+      buyLink(p, "yahoo", "Yahoo!ショッピング", "yah") +
       (p.other ? buyLink(p, "other", p.other.label, "other") : "");
     return links || '<span class="na">販売ページは準備中<small>販売ページは準備中です</small></span>';
   }
