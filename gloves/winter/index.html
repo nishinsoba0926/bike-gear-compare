@@ -549,6 +549,8 @@ footer a{color:var(--accent)}
 }
 /* theme-20261224:end */
 </style>
+<style>.minidetail{margin:8px 0;font-size:.92rem}.minidetail summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.minidetail ul{margin:6px 0;padding-left:1.2em}.minidetail p{margin:6px 0}</style>
+<!-- simplify-detail-20261224 -->
 </head>
 <body>
 
@@ -575,7 +577,7 @@ footer a{color:var(--accent)}
   <div class="wrap">
     <p class="kicker">WINTER GLOVES COMPARISON</p>
     <h1>冬用バイクグローブ比較<br>まず<span class="hl">全22点</span>から、条件で絞る</h1>
-    <p class="lead">指先がかじかむと、レバー操作まで鈍くなります。コミネ・デイトナ・RSタイチ・ラフ＆ロード・クシタニ・HYODなど22点を、約1,500円の入門モデルから3万円超の電熱まで広く並べました。使い方・予算・重視ポイントを選ぶと、候補が少しずつ絞れて、最後は詳しい比較カードで決められます。</p>
+    <p class="lead">指先がかじかむと、レバー操作まで鈍くなります。コミネ・デイトナ・RSタイチ・ラフ＆ロード・クシタニ・HYODなど22点を、約1,500円の入門モデルから3万円超の電熱まで広く並べました。使い方・予算・重視ポイントを選ぶと、候補が少しずつ絞れて、5点以下まで絞れると比較表で決められます。</p>
     <div class="meta">
       <span>全22点・価格帯 1,880円〜32,890円（最安価格ベース・参考価格を含む・一部送料別）</span>
       <span>防水仕様 22点中18点</span>
@@ -626,7 +628,7 @@ footer a{color:var(--accent)}
         <option value="cheap">安い順（最安価格）</option>
         <option value="expensive">高い順（最安価格）</option>
       </select>
-      <p>条件に合わないものは一覧から消えます。「詳しく見る」を押すと、その1点の比較カードに進みます。価格はAmazon／楽天市場の安い方です。</p></div>
+      <p>条件に合わないものは一覧から消えます。「特徴・注意点」で各商品の詳しい説明が開きます。「比較表で見る」を押すと、その1点だけを比較表に表示します。条件で5点以下に絞れると、候補すべてが比較表に並びます。価格はAmazon／楽天市場の安い方です。</p></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="grid-empty" hidden>
       <h3>条件に合うグローブがありませんでした</h3>
@@ -635,18 +637,10 @@ footer a{color:var(--accent)}
     </div>
   </section>
 
-  <section aria-label="絞り込んだ候補" id="detail-section">
-    <div class="sec-head"><span class="en">SHORTLIST</span><h2 id="detail-title">絞り込んだ候補を詳しく比べる</h2>
-      <p id="detail-sub">条件を選ぶ前は、使い方の代表として選んだおすすめ5点を表示しています。条件で5点以下に絞れると、その候補すべてがここに並びます。</p></div>
-    <p class="more-note" id="more-note" hidden></p>
-    <div class="cards" id="cards"></div>
-    <p class="specnote">価格は2026年12月19〜21日時点の税込価格です（一部送料別）。色・サイズ・販売店で変わるため、購入前に商品ページで最新価格と在庫をご確認ください。電熱タイプは電源別売のものと、バッテリー付属のものがあります。各カードの注記をご確認ください。</p>
-  </section>
-
   <section aria-label="比較表" id="table-section">
     <div class="sec-head"><span class="en">SPEC TABLE</span><h2>候補を横並びで比べる</h2>
-      <p>上の候補カードと同じ商品を、防水・中綿・袖口・プロテクター・スマホ操作と両モールの価格で並べています。安い方の価格を太字にしています。</p></div>
-    <div class="tablebox">
+      <p id="table-sub">条件を選んで5点以下に絞ると、ここにスペックの比較表が表示されます。防水・中綿・袖口・プロテクター・スマホ操作と両モールの価格を並べ、安い方の価格を太字にしています。</p></div>
+    <div class="tablebox" id="table-box" hidden>
       <table>
         <thead><tr>
           <th>商品</th><th>防水</th><th>中綿・保温</th><th>袖口</th><th>プロテクター</th><th>スマホ</th><th>Amazon</th><th>楽天市場・その他</th>
@@ -654,6 +648,7 @@ footer a{color:var(--accent)}
         <tbody id="table-body"></tbody>
       </table>
     </div>
+    <p class="specnote">価格は2026年12月19〜21日時点の税込価格です（一部送料別）。色・サイズ・販売店で変わるため、購入前に商品ページで最新価格と在庫をご確認ください。電熱タイプは電源別売のものと、バッテリー付属のものがあります。各カードの注記をご確認ください。</p>
   </section>
 
   <section class="quick" aria-label="使い方別の代表例">
@@ -1295,13 +1290,13 @@ footer a{color:var(--accent)}
     var msg = document.getElementById("funnel-msg");
     if (state.focus){
       var p = PRODUCTS.filter(function(x){ return x.id === state.focus; })[0];
-      msg.textContent = "「" + p.short + "」の詳しいカードを表示中です。条件を選ぶと絞り込みに戻ります。";
+      msg.textContent = "「" + p.short + "」を比較表に表示中です。条件を選ぶと絞り込みに戻ります。";
     } else if (!anyFilter()){
       msg.textContent = "まずは下の一覧で全22点を眺めて、気になる条件から選んでみてください。";
     } else if (n === 0){
       msg.textContent = "条件に合う候補がありません。条件チップをタップして1つ外してみてください。";
     } else if (n <= 5){
-      msg.textContent = n + "点まで絞れました。下の詳しい比較カードで決められます。";
+      msg.textContent = n + "点まで絞れました。下の比較表で決められます。";
     } else {
       msg.textContent = "あと少し。予算や重視ポイントを足すと、5点以下まで絞れます。";
     }
@@ -1351,8 +1346,12 @@ footer a{color:var(--accent)}
           '<h3>' + esc(p.name) + '</h3>' +
           '<ul class="tags">' + miniTags(p).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' +
           '<div class="price"><small>最安価格（12/19〜21時点）</small><span class="v">' + yen(minPrice(p)) + '</span>円〜</div>' +
+          '<details class="minidetail"><summary>特徴・注意点</summary>' +
+            '<p><b>こんな人に：</b>' + esc(p.forwho) + '</p>' +
+            '<ul>' + p.points.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' +
+            '<p>' + esc(p.caution) + '</p></details>' +
           '<div class="buy">' + buyHtml(p) + '</div>' +
-          '<button class="detailbtn" type="button" data-focus="' + p.id + '">詳しく見る</button>' +
+          '<button class="detailbtn" type="button" data-focus="' + p.id + '">比較表で見る</button>' +
         '</div>';
       grid.appendChild(el);
     });
@@ -1362,23 +1361,6 @@ footer a{color:var(--accent)}
     bindFocusButtons(grid);
   }
 
-  /* --- detailed cards --- */
-  function priceBlock(p, shop, label){
-    var s = p[shop];
-    if (!s) return "";
-    var cheapest = s.price != null && s.price <= minPrice(p);
-    var inner = s.price == null
-      ? '<span class="v na">価格は商品ページで確認</span>'
-      : '<span class="v">' + yen(s.price) + '<small>円</small></span>';
-    return '<div class="p' + (cheapest ? " cheapest" : "") + '"><small>' + label +
-      (s.note ? "（" + esc(s.note) + "）" : "") + '</small>' + inner + '</div>';
-  }
-  function refPriceBlock(p){
-    if (p.refPrice == null) return "";
-    return '<div class="p cheapest"><small>参考価格' +
-      (p.refNote ? "（" + esc(p.refNote) + "）" : "") + '</small>' +
-      '<span class="v">' + yen(p.refPrice) + '<small>円</small></span></div>';
-  }
   function buyLink(p, shop, label, cls){
     var s = p[shop];
     if (!s || !s.url) return "";
@@ -1390,64 +1372,6 @@ footer a{color:var(--accent)}
     var links = buyLink(p, "amazon", "Amazon", "amz") + buyLink(p, "rakuten", "楽天市場", "rak") +
       (p.other ? buyLink(p, "other", p.other.label, "other") : "");
     return links || '<span class="na">販売ページは準備中<small>販売ページは準備中です</small></span>';
-  }
-  function cardHtml(p, idx, total){
-    return '<article class="card' + (total === 1 ? " wide" : "") + '" id="card-' + p.id + '">' +
-      '<div class="ph"><span class="rank"><b>' + (idx + 1) + '</b>' + esc(p.rankLabel) + '</span>' +
-        '<span class="badge">' + esc(p.badge) + '</span>' +
-        '<img src="' + p.img + '" alt="' + esc(p.alt) + '" loading="lazy"></div>' +
-      '<div class="body">' +
-        '<span class="brand">' + esc(p.brand) + '</span>' +
-        '<h3>' + esc(p.name) + '</h3>' +
-        '<p class="forwho"><b>こんな人に：</b>' + esc(p.forwho) + '</p>' +
-        '<ul class="chips">' + p.chips.map(function(c){ return "<li>" + esc(c) + "</li>"; }).join("") + '</ul>' +
-        '<ul class="points">' + p.points.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' +
-        '<p class="caution">' + esc(p.caution) + '</p>' +
-        '<div class="prices">' + priceBlock(p, "amazon", "Amazon") + priceBlock(p, "rakuten", "楽天市場") +
-          (p.other ? priceBlock(p, "other", p.other.label) : "") + refPriceBlock(p) + '</div>' +
-        '<div class="buy">' + buyHtml(p) + '</div>' +
-      '</div></article>';
-  }
-  function detailList(list){
-    if (state.focus){
-      return PRODUCTS.filter(function(p){ return p.id === state.focus; });
-    }
-    if (!anyFilter()){
-      return PRODUCTS.filter(function(p){ return p.pick; }).sort(function(a,b){ return a.order - b.order; });
-    }
-    return list.slice().sort(function(a,b){ return a.order - b.order; }).slice(0, 5);
-  }
-  function renderDetails(list){
-    var shown = detailList(list);
-    var title = document.getElementById("detail-title");
-    var sub = document.getElementById("detail-sub");
-    var note = document.getElementById("more-note");
-    if (state.focus){
-      title.textContent = "選んだ1点を詳しく見る";
-      sub.textContent = "条件を選ぶかリセットすると、絞り込みの候補表示に戻ります。";
-      note.hidden = true;
-    } else if (!anyFilter()){
-      title.textContent = "絞り込んだ候補を詳しく比べる";
-      sub.textContent = "条件を選ぶ前は、使い方の代表として選んだおすすめ5点を表示しています。条件で5点以下に絞れると、その候補すべてがここに並びます。";
-      note.hidden = true;
-    } else if (list.length === 0){
-      title.textContent = "絞り込んだ候補を詳しく比べる";
-      sub.textContent = "条件に合う候補がありません。上の絞り込みで条件を1つ外してみてください。";
-      note.hidden = true;
-    } else if (list.length > 5){
-      title.textContent = "候補 " + list.length + " 点のうち、おすすめ上位5点";
-      sub.textContent = "条件に合う候補がまだ" + list.length + "点あります。詳しいカードはおすすめ順の上位5点です。";
-      note.hidden = false;
-      note.innerHTML = "残り <b>" + (list.length - 5) + "点</b> は上の一覧にあります。予算や重視ポイントを1つ足すと、候補すべてを詳しく比べられます。";
-    } else {
-      title.textContent = "絞り込んだ " + list.length + " 点を詳しく比べる";
-      sub.textContent = "条件に合う候補すべてです。価格・仕様・注意点を見比べて決めてください。";
-      note.hidden = true;
-    }
-    document.getElementById("cards").innerHTML =
-      shown.map(function(p, i){ return cardHtml(p, i, shown.length); }).join("");
-    renderTable(shown);
-    bindProducts();
   }
 
   /* --- comparison table --- */
@@ -1479,13 +1403,32 @@ footer a{color:var(--accent)}
         '<td class="price" data-label="Amazon">' + tablePrice(p, "amazon") + "</td>" +
         '<td class="price" data-label="楽天">' + tablePrice(p, "rakuten") + "</td></tr>";
     }).join("");
-    document.getElementById("table-section").style.display = shown.length ? "" : "none";
+    document.getElementById("table-box").hidden = !shown.length;
+  }
+
+
+  function renderTableSection(list){
+    var shown, sub = document.getElementById("table-sub");
+    if (state.focus){
+      shown = PRODUCTS.filter(function(p){ return p.id === state.focus; });
+      sub.textContent = "選んだ1点を表示しています。条件を選ぶかリセットすると、絞り込みの候補表示に戻ります。";
+    } else if (list.length > 0 && list.length <= 5){
+      shown = list.slice().sort(function(a,b){ return a.order - b.order; });
+      sub.textContent = "条件に合う" + list.length + "点を、防水・中綿・袖口・プロテクター・スマホ操作と両モールの価格で並べています。安い方の価格を太字にしています。";
+    } else {
+      shown = [];
+      sub.textContent = list.length === 0
+        ? "条件に合う候補がありません。条件をゆるめて5点以下になると、ここに比較表が表示されます。"
+        : "現在" + list.length + "点です。条件を選んで5点以下に絞ると、ここにスペックの比較表が表示されます。";
+    }
+    renderTable(shown);
+    bindProducts();
   }
 
   /* --- Muse product details binding --- */
   function bindProducts(){
     if (!window.museShopping) return;
-    document.querySelectorAll("#cards a[data-shop]").forEach(function(a){
+    document.querySelectorAll("#grid a[data-shop]").forEach(function(a){
       var p = PRODUCTS.filter(function(x){ return x.id === a.getAttribute("data-id"); })[0];
       var shop = a.getAttribute("data-shop");
       if (!p || !p[shop] || !p[shop].url) return;
@@ -1510,7 +1453,7 @@ footer a{color:var(--accent)}
       btn.addEventListener("click", function(){
         state.focus = btn.getAttribute("data-focus");
         render();
-        document.getElementById("detail-section").scrollIntoView({behavior:"smooth", block:"start"});
+        document.getElementById("table-section").scrollIntoView({behavior:"smooth", block:"start"});
       });
     });
   }
@@ -1537,7 +1480,7 @@ footer a{color:var(--accent)}
     updateOpts();
     renderFunnel(list);
     renderGrid(list);
-    renderDetails(list);
+    renderTableSection(list);
   }
   render();
 })();
