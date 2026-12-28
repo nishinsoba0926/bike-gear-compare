@@ -1,0 +1,9 @@
+# バイク用品比較
+# 注意: GitHub Pagesのプロジェクトサイトでは、このrobots.txtは
+# ドメイン直下ではないためクローラーには読まれません（独自ドメイン移行時に有効）。
+# テスト期間中は全ページnoindex。本公開時にnoindexを外してから
+# Search Consoleへsitemap.xmlを送信してください。
+User-agent: *
+Allow: /
+
+Sitemap: https://nishinsoba0926.github.io/bike-gear-compare/sitemap.xml
