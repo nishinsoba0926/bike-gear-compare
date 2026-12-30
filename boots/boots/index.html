@@ -448,10 +448,25 @@ td .buy{margin-top:0;padding-top:0;min-width:230px}
 .related a:hover{text-decoration:underline}
 /* photo-seo-20261228:end */
 </style><!-- /photo-seo-20261228:css -->
+<!-- simplify-20261230:css --><style>
+/* simplify-20261230:subcat simplify-20261230:start サブカテゴリ簡素化（導入・選び方ガイド・関連ページの折りたたみ） */
+.more-details{margin-top:12px;max-width:40em}
+.more-details summary,.guide-more summary,.related details summary{cursor:pointer;font-weight:900;color:var(--accent,#b23a12);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 2px;list-style:none}
+.more-details summary::-webkit-details-marker,.guide-more summary::-webkit-details-marker,.related details summary::-webkit-details-marker{display:none}
+.more-details summary::after,.guide-more summary::after,.related details summary::after{content:"＋";font-size:1rem;line-height:1}
+.more-details[open] summary::after,.guide-more[open] summary::after,.related details[open] summary::after{content:"－"}
+.more-details p{margin:2px 0 0;color:#43525f;font-size:.94rem}
+.hero .more-details summary{color:#ffc4a3}
+.hero .more-details p{color:#f4f8fb}
+.gitem .guide-lead{margin-top:8px;color:var(--ink);font-weight:700;font-size:.96rem}
+.guide-more p{margin:2px 0 6px}
+.related details ul{margin-top:6px}
+/* simplify-20261230:end */
+</style><!-- /simplify-20261230:css -->
 </head><body>
 <div class="prbar"><div class="wrap"><span class="prtag">PR</span><span>このサイトには広告リンクが含まれます</span><span class="date">価格確認：2026年12月22〜24日・26日</span></div></div><header class="sitehead"><div class="wrap"><a class="logo" href="../../">バイクの<span>しおり</span></a><nav class="sitenav" aria-label="サイト内ナビゲーション"><a href="../../">トップ</a><a href="../../start/">はじめる</a><a href="../../helmets/">ヘルメット</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../pants/">ライディングパンツ</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../rainwear/">レインウェア</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a><a href="../../bags/">バイク用バッグ</a><a href="../../intercom/">インカム</a><a href="../../smartphone-holder/">スマホホルダー</a></nav></div></header>
 <nav class="breadcrumb" aria-label="パンくず"><div class="wrap"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">ブーツ・シューズ</a><span aria-hidden="true">›</span><span aria-current="page">ブーツ</span></div></nav>
-<main><div class="hero-simple"><div class="wrap"><p class="kicker">RIDING BOOTS</p><h1>ライディングブーツ比較</h1><p class="lead">くるぶしまで覆うブーツ36点。防水の種類（GORE-TEX／透湿防水／防水フィルム／非防水）を区別して、使い方と予算で絞り込めます。<span class="seo-intro-add">条件を選んで候補を絞り、5点以下になると比較表で横並びに比べられます。購入リンクはAmazon・楽天市場・Yahoo!ショッピングを中心に掲載しています。</span></p>
+<main><div class="hero-simple"><div class="wrap"><p class="kicker">RIDING BOOTS</p><h1>ライディングブーツ比較</h1><p class="lead">くるぶしまで覆うブーツ36点。防水の種類を区別して絞り込めます。</p><details class="more-details"><summary>くわしい説明を見る</summary><p>くるぶしまで覆うブーツ36点。防水の種類（GORE-TEX／透湿防水／防水フィルム／非防水）を区別して、使い方と予算で絞り込めます。<span class="seo-intro-add">条件を選んで候補を絞り、5点以下になると比較表で横並びに比べられます。購入リンクはAmazon・楽天市場・Yahoo!ショッピングを中心に掲載しています。</span></p></details>
 <div class="meta"><span>全36点</span><span>価格帯 4,136円〜60,500円</span><span>価格確認：2026年12月22〜24日・26日</span></div><div class="season-switch" aria-label="形態切り替え"><span class="current" aria-current="page">ブーツ</span><a href="../shoes/">シューズ比較</a><a href="../">ブーツ・シューズ総合</a></div></div></div>
 <div class="wrap">
 <section aria-label="条件で絞り込む"><div class="sec-head"><span class="en">FILTER</span><h2>条件で絞り込む</h2><p>使い方・予算・重視ポイントを選ぶと候補が絞り込まれます。重視ポイントは複数選択できます。使い方の分類は目安です。</p></div>
@@ -466,10 +481,10 @@ td .buy{margin-top:0;padding-top:0;min-width:230px}
 <div class="plist" id="plist"></div><div class="empty" id="emptyBox" hidden>条件に合う候補がありません。予算を広げるか、重視ポイントを減らしてみてください。</div></section>
 <section aria-label="比較表"><div class="sec-head"><span class="en">TABLE</span><h2>比較表</h2><p id="tableNote">条件を選んで5点以下に絞ると、ここにスペックの比較表が表示されます。</p></div>
 <div class="tablebox" id="tableBox" hidden><table><thead><tr><th>商品</th><th>メーカー</th><th>形態</th><th>価格</th><th>防水・仕様</th><th>購入</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
-<section aria-label="選び方ガイド"><div class="sec-head"><span class="en">GUIDE</span><h2>ブーツの選び方</h2></div><div class="guide"><div class="gitem"><h3><span class="n">01</span>防水の種類を区別する</h3><p><b>GORE-TEX</b>、<b>透湿防水</b>、<b>防水フィルム（完全防水ではない）</b>、<b>非防水</b>は別物です。撥水と防水も混同しないでください。</p></div>
-<div class="gitem"><h3><span class="n">02</span>丈とパンツの重なり</h3><p>ブーツの丈とライディングパンツの裾の重なりで、雨の入りやすさと動きやすさが変わります。座った姿勢でも確認してください。</p></div>
-<div class="gitem"><h3><span class="n">03</span>サイズは靴下と足幅で</h3><p>普段の靴のサイズだけで決めず、<b>バイク用ソックスを履いた状態</b>の足長・足幅と、メーカーのサイズ表を合わせてください。</p></div>
-<div class="gitem"><h3><span class="n">04</span>プロテクター部位は商品ごとに確認</h3><p>脛・くるぶしなどの保護部位はモデルごとに違います。このページでは裏取りできた範囲のみ表示するので、購入前に商品ページで確認してください。</p></div></div></section>
+<section aria-label="選び方ガイド"><div class="sec-head"><span class="en">GUIDE</span><h2>ブーツの選び方</h2></div><div class="guide"><div class="gitem"><h3><span class="n">01</span>防水の種類を区別する</h3><p class="guide-lead">GORE-TEX・透湿防水・防水フィルム・非防水は別物。</p><details class="guide-more"><summary>くわしく</summary><p><b>GORE-TEX</b>、<b>透湿防水</b>、<b>防水フィルム（完全防水ではない）</b>、<b>非防水</b>は別物です。撥水と防水も混同しないでください。</p></details></div>
+<div class="gitem"><h3><span class="n">02</span>丈とパンツの重なり</h3><p class="guide-lead">雨の入りやすさと動きやすさが変わる。</p><details class="guide-more"><summary>くわしく</summary><p>ブーツの丈とライディングパンツの裾の重なりで、雨の入りやすさと動きやすさが変わります。座った姿勢でも確認してください。</p></details></div>
+<div class="gitem"><h3><span class="n">03</span>サイズは靴下と足幅で</h3><p class="guide-lead">バイク用ソックスを履いた状態の足長・足幅で。</p><details class="guide-more"><summary>くわしく</summary><p>普段の靴のサイズだけで決めず、<b>バイク用ソックスを履いた状態</b>の足長・足幅と、メーカーのサイズ表を合わせてください。</p></details></div>
+<div class="gitem"><h3><span class="n">04</span>プロテクター部位は商品ごとに確認</h3><p class="guide-lead">脛・くるぶしなど、保護部位はモデルごとに確認。</p><details class="guide-more"><summary>くわしく</summary><p>脛・くるぶしなどの保護部位はモデルごとに違います。このページでは裏取りできた範囲のみ表示するので、購入前に商品ページで確認してください。</p></details></div></div></section>
 <section class="faq" aria-label="よくある質問"><div class="sec-head"><span class="en">FAQ</span><h2>よくある質問</h2></div><details><summary>本革ブーツは雨でも大丈夫ですか？</summary><p>非防水の本革モデルは雨天用ではありません。ガエルネ GアドベンチャーやDEGNER BOW-1Aは非防水と表示しています。</p></details>
 <details><summary>防水フィルムは完全防水ですか？</summary><p>いいえ。デイトナ DS-008のように「防水フィルム（完全防水ではない）」と注記されるモデルがあります。長時間の雨では浸水する場合があります。</p></details>
 <details><summary>大きいサイズはありますか？</summary><p>フラッグシップ FSB-802は30cmまで、SIDI ORION GTXはEU50までの展開があります。</p></details></section>
@@ -481,7 +496,7 @@ td .buy{margin-top:0;padding-top:0;min-width:230px}
 </div></section>
 <section aria-label="他カテゴリ"><div class="notice"><p><b>あわせて見る：</b><a href="../shoes/">ライディングシューズ比較 →</a>　<a href="../">ブーツ・シューズ総合 →</a>　<a href="../../rainwear/">レインウェア →</a>　<a href="../../gloves/">ライディンググローブ →</a></p></div></section>
 </div></main><!-- photo-seo-20261228:noscript --><noscript><section class="wrap" aria-label="掲載商品一覧"><h2>掲載商品一覧（全36点）</h2><p>絞り込みと比較表を使うにはJavaScriptを有効にしてください。</p><ul><li>コミネ BK-099 TPE WPレインブーツ</li><li>コミネ BK-098 ウォームブーツ</li><li>コミネ SB-90 ヴィンテージライディングブーツ</li><li>デイトナ DS-007 防水エンジニアブーツ</li><li>コミネ BK-067 ショートブーツ</li><li>デイトナ DS-008</li><li>コミネ BK-085 WPショートブーツ</li><li>SCOYCO MT038WP ツーリングブーツ</li><li>コミネ BK-092 WPツーリングブーツ</li><li>デイトナ DS-006 モックトゥブーツ</li><li>コミネ BK-0975 WPアドベンチャーショートブーツ</li><li>デイトナ DS-004 WPレースアップブーツ</li><li>ワイルドウィング WWM-0003 スワロー</li><li>ワイルドウィング WWM-0007 クロウ</li><li>AVIREX TIGER BOOTS AV2931</li><li>フラッグシップ FSB-802</li><li>AVIREX YAMATO BOOTS AV2100</li><li>コミネ 520 スパジオ サイドジッパーワイドブーツ</li><li>フラッグシップ FSB-805 エアーフローショートブーツ</li><li>SCOYCO MBM009 モトクロスブーツ</li><li>フラッグシップ FSB-804 ストラテージショートブーツ</li><li>フラッグシップ FSB-806 ハイステップレザーブーツ</li><li>SIDI PERFORMER</li><li>コミネ BK-087 スプリームレーシングブーツ</li><li>DEGNER BOW-1A</li><li>ガエルネ G-STONE GORE-TEX</li><li>ガエルネ Gアドベンチャー</li><li>alpinestars RT-8 GORE-TEX</li><li>alpinestars SMX-6 v3 GORE-TEX</li><li>ガエルネ フーガ FUGA</li><li>TCX Blend 2 WP Lady</li><li>SCOYCO MR005 レーシングブーツ</li><li>SIDI ORION GTX GORE-TEX</li><li>ガエルネ Gミッドランド GORE-TEX</li><li>DAINESE FREELAND 2 GORE-TEX WOMAN</li><li>SIDI ADVENTURE 2 GORE-TEX</li></ul></section></noscript><!-- /photo-seo-20261228:noscript -->
-<!-- photo-seo-20261228:related --><section class="related wrap" aria-label="関連ページ"><div class="sec-head"><span class="en">RELATED</span><h2>関連ページ</h2></div><ul><li><a href="../../boots/">ブーツ・シューズ比較（カテゴリ総合）</a></li><li><a href="../../boots/shoes/">ライディングシューズ比較</a></li></ul></section><!-- /photo-seo-20261228:related -->
+<!-- photo-seo-20261228:related --><section class="related wrap" aria-label="関連ページ"><div class="sec-head"><span class="en">RELATED</span><h2>関連ページ</h2></div><details><summary>関連ページ一覧を見る</summary><ul><li><a href="../../boots/">ブーツ・シューズ比較（カテゴリ総合）</a></li><li><a href="../../boots/shoes/">ライディングシューズ比較</a></li></ul></details></section><!-- /photo-seo-20261228:related -->
 <footer><div class="wrap"><nav class="footnav" aria-label="フッターナビゲーション"><a href="../../">トップ</a><a href="../../start/">はじめる</a><a href="../../helmets/">ヘルメット</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../pants/">ライディングパンツ</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../rainwear/">レインウェア</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a><a href="../../bags/">バイク用バッグ</a><a href="../../intercom/">インカム</a><a href="../../smartphone-holder/">スマホホルダー</a><a href="../../boots/boots/">ブーツ比較</a><a href="../../boots/shoes/">シューズ比較</a></nav>
 <p><span class="prtag">PR</span> このサイトには広告リンクが含まれます。</p>
 <p>価格は2026年12月22〜24日・26日確認時点の価格です。価格・在庫・送料・仕様は変わるため、購入前に販売店の販売ページで最新情報をご確認ください。</p>
