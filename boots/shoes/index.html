@@ -448,10 +448,25 @@ td .buy{margin-top:0;padding-top:0;min-width:230px}
 .related a:hover{text-decoration:underline}
 /* photo-seo-20261228:end */
 </style><!-- /photo-seo-20261228:css -->
+<!-- simplify-20261230:css --><style>
+/* simplify-20261230:subcat simplify-20261230:start サブカテゴリ簡素化（導入・選び方ガイド・関連ページの折りたたみ） */
+.more-details{margin-top:12px;max-width:40em}
+.more-details summary,.guide-more summary,.related details summary{cursor:pointer;font-weight:900;color:var(--accent,#b23a12);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 2px;list-style:none}
+.more-details summary::-webkit-details-marker,.guide-more summary::-webkit-details-marker,.related details summary::-webkit-details-marker{display:none}
+.more-details summary::after,.guide-more summary::after,.related details summary::after{content:"＋";font-size:1rem;line-height:1}
+.more-details[open] summary::after,.guide-more[open] summary::after,.related details[open] summary::after{content:"－"}
+.more-details p{margin:2px 0 0;color:#43525f;font-size:.94rem}
+.hero .more-details summary{color:#ffc4a3}
+.hero .more-details p{color:#f4f8fb}
+.gitem .guide-lead{margin-top:8px;color:var(--ink);font-weight:700;font-size:.96rem}
+.guide-more p{margin:2px 0 6px}
+.related details ul{margin-top:6px}
+/* simplify-20261230:end */
+</style><!-- /simplify-20261230:css -->
 </head><body>
 <div class="prbar"><div class="wrap"><span class="prtag">PR</span><span>このサイトには広告リンクが含まれます</span><span class="date">価格確認：2026年12月22〜24日・26日</span></div></div><header class="sitehead"><div class="wrap"><a class="logo" href="../../">バイクの<span>しおり</span></a><nav class="sitenav" aria-label="サイト内ナビゲーション"><a href="../../">トップ</a><a href="../../start/">はじめる</a><a href="../../helmets/">ヘルメット</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../pants/">ライディングパンツ</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../rainwear/">レインウェア</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a><a href="../../bags/">バイク用バッグ</a><a href="../../intercom/">インカム</a><a href="../../smartphone-holder/">スマホホルダー</a></nav></div></header>
 <nav class="breadcrumb" aria-label="パンくず"><div class="wrap"><a href="../../">トップ</a><span aria-hidden="true">›</span><a href="../">ブーツ・シューズ</a><span aria-hidden="true">›</span><span aria-current="page">シューズ</span></div></nav>
-<main><div class="hero-simple"><div class="wrap"><p class="kicker">RIDING SHOES</p><h1>ライディングシューズ比較</h1><p class="lead">街乗りからツーリングまで使いやすいシューズ55点。防水タイプとメッシュタイプを区別して、使い方と予算で絞り込めます。<span class="seo-intro-add">条件を選んで候補を絞り、5点以下になると比較表で横並びに比べられます。購入リンクはAmazon・楽天市場・Yahoo!ショッピングを中心に掲載しています。</span></p>
+<main><div class="hero-simple"><div class="wrap"><p class="kicker">RIDING SHOES</p><h1>ライディングシューズ比較</h1><p class="lead">街乗りからツーリングまで使いやすいシューズ55点。防水かメッシュかで絞り込めます。</p><details class="more-details"><summary>くわしい説明を見る</summary><p>街乗りからツーリングまで使いやすいシューズ55点。防水タイプとメッシュタイプを区別して、使い方と予算で絞り込めます。<span class="seo-intro-add">条件を選んで候補を絞り、5点以下になると比較表で横並びに比べられます。購入リンクはAmazon・楽天市場・Yahoo!ショッピングを中心に掲載しています。</span></p></details>
 <div class="meta"><span>全55点</span><span>価格帯 4,980円〜61,490円</span><span>価格確認：2026年12月22〜24日・26日</span></div><div class="season-switch" aria-label="形態切り替え"><span class="current" aria-current="page">シューズ</span><a href="../boots/">ブーツ比較</a><a href="../">ブーツ・シューズ総合</a></div></div></div>
 <div class="wrap">
 <section aria-label="条件で絞り込む"><div class="sec-head"><span class="en">FILTER</span><h2>条件で絞り込む</h2><p>使い方・予算・重視ポイントを選ぶと候補が絞り込まれます。重視ポイントは複数選択できます。使い方の分類は目安です。</p></div>
@@ -466,10 +481,10 @@ td .buy{margin-top:0;padding-top:0;min-width:230px}
 <div class="plist" id="plist"></div><div class="empty" id="emptyBox" hidden>条件に合う候補がありません。予算を広げるか、重視ポイントを減らしてみてください。</div></section>
 <section aria-label="比較表"><div class="sec-head"><span class="en">TABLE</span><h2>比較表</h2><p id="tableNote">条件を選んで5点以下に絞ると、ここにスペックの比較表が表示されます。</p></div>
 <div class="tablebox" id="tableBox" hidden><table><thead><tr><th>商品</th><th>メーカー</th><th>形態</th><th>価格</th><th>防水・仕様</th><th>購入</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
-<section aria-label="選び方ガイド"><div class="sec-head"><span class="en">GUIDE</span><h2>シューズの選び方</h2></div><div class="guide"><div class="gitem"><h3><span class="n">01</span>防水かメッシュか先に決める</h3><p>雨の日も乗るなら<b>透湿防水やGORE-TEX</b>、夏場の蒸れが気になるなら<b>メッシュ・通気</b>タイプ。両立しにくいので使い方で優先順位を決めてください。</p></div>
-<div class="gitem"><h3><span class="n">02</span>防水表記を読み分ける</h3><p><b>GORE-TEX</b>、<b>透湿防水</b>、防水（DRYSTAR／DRYMASTER等）、<b>非防水</b>を区別しています。撥水加工だけでは防水とは言えません。</p></div>
-<div class="gitem"><h3><span class="n">03</span>着脱方式と歩きやすさ</h3><p>BOAダイヤルは着脱が速く、街乗りや休憩の多いツーリングで便利です。降車後に歩く距離も考えて選んでください。</p></div>
-<div class="gitem"><h3><span class="n">04</span>サイズは足幅まで確認</h3><p>普段のスニーカーのサイズだけでなく、<b>足長・足幅</b>とメーカーのサイズ表を合わせてください。厚底モデルは足つきが変わる点も確認を。</p></div></div></section>
+<section aria-label="選び方ガイド"><div class="sec-head"><span class="en">GUIDE</span><h2>シューズの選び方</h2></div><div class="guide"><div class="gitem"><h3><span class="n">01</span>防水かメッシュか先に決める</h3><p class="guide-lead">雨の日も乗るか、蒸れが気になるかで決める。</p><details class="guide-more"><summary>くわしく</summary><p>雨の日も乗るなら<b>透湿防水やGORE-TEX</b>、夏場の蒸れが気になるなら<b>メッシュ・通気</b>タイプ。両立しにくいので使い方で優先順位を決めてください。</p></details></div>
+<div class="gitem"><h3><span class="n">02</span>防水表記を読み分ける</h3><p class="guide-lead">GORE-TEX・透湿防水・防水・非防水を読み分ける。</p><details class="guide-more"><summary>くわしく</summary><p><b>GORE-TEX</b>、<b>透湿防水</b>、防水（DRYSTAR／DRYMASTER等）、<b>非防水</b>を区別しています。撥水加工だけでは防水とは言えません。</p></details></div>
+<div class="gitem"><h3><span class="n">03</span>着脱方式と歩きやすさ</h3><p class="guide-lead">BOAは着脱が速い。歩く距離も考えて。</p><details class="guide-more"><summary>くわしく</summary><p>BOAダイヤルは着脱が速く、街乗りや休憩の多いツーリングで便利です。降車後に歩く距離も考えて選んでください。</p></details></div>
+<div class="gitem"><h3><span class="n">04</span>サイズは足幅まで確認</h3><p class="guide-lead">足長・足幅まで確認。厚底は足つきが変わる。</p><details class="guide-more"><summary>くわしく</summary><p>普段のスニーカーのサイズだけでなく、<b>足長・足幅</b>とメーカーのサイズ表を合わせてください。厚底モデルは足つきが変わる点も確認を。</p></details></div></div></section>
 <section class="faq" aria-label="よくある質問"><div class="sec-head"><span class="en">FAQ</span><h2>よくある質問</h2></div><details><summary>メッシュシューズで雨の日も乗れますか？</summary><p>メッシュ・通気タイプは防水ではないため、雨では濡れます。雨天も乗るなら防水タイプを選んでください。</p></details>
 <details><summary>BOAダイヤルは壊れませんか？</summary><p>着脱は便利ですが、ダイヤルやワイヤーの交換可否はメーカー・モデルごとに違います。購入前に確認してください。</p></details>
 <details><summary>大きいサイズ・小さいサイズはありますか？</summary><p>コミネ BK-088は30cmまで、デイトナ DS-505は22.5cmからの展開があります。</p></details></section>
@@ -481,7 +496,7 @@ td .buy{margin-top:0;padding-top:0;min-width:230px}
 </div></section>
 <section aria-label="他カテゴリ"><div class="notice"><p><b>あわせて見る：</b><a href="../boots/">ライディングブーツ比較 →</a>　<a href="../">ブーツ・シューズ総合 →</a>　<a href="../../rainwear/">レインウェア →</a>　<a href="../../gloves/">ライディンググローブ →</a></p></div></section>
 </div></main><!-- photo-seo-20261228:noscript --><noscript><section class="wrap" aria-label="掲載商品一覧"><h2>掲載商品一覧（全55点）</h2><p>絞り込みと比較表を使うにはJavaScriptを有効にしてください。</p><ul><li>SCOYCO MT083</li><li>デイトナ DS-501AIR D-VT</li><li>SCOYCO MT100</li><li>コミネ BK-061 FTC</li><li>デイトナ DS-501 D-WP ハイカット</li><li>SCOYCO MT068</li><li>SCOYCO MT074 (JP FIT)</li><li>SCOYCO MT-JP1 (JP FIT)</li><li>デイトナ DS-504 S-AR メッシュ</li><li>デイトナ DS-502 R-WP</li><li>コミネ BK-088</li><li>SCOYCO MT040WP</li><li>SCOYCO MT074WP (JP FIT)</li><li>SCOYCO MT054</li><li>コミネ BK-096 ダイアルフィットWP</li><li>elf EXA-11</li><li>デイトナ DS-505 T-WP 厚底</li><li>SCOYCO MT059</li><li>SCOYCO MT106</li><li>コミネ SB-304 レザースニーカー</li><li>SCOYCO MT068WP-2</li><li>コミネ BK-091 WPマイクロファイバーライディングスニーカー</li><li>コミネ BK-301 ダイヤルフィットWPライディングスニーカー</li><li>フラッグシップ FSS-807 ストライドシューズ</li><li>SCOYCO MT078WP (JP FIT)</li><li>SCOYCO MT016-2 (JP FIT)</li><li>デイトナ DS-503 V-WP</li><li>コミネ BK-302 WPライディングスニーカー</li><li>AVIREX DICTATOR AV2278</li><li>コミネ BK-086 メッシュ</li><li>AVIREX DICTATOR MC WP AV2275</li><li>AVIREX DICTATOR MC DENIM AV2279</li><li>AVIREX DISASTER AV2290</li><li>elf EL014 シンテーゼ14</li><li>ワイルドウィング WWM-0001 ファルコン</li><li>elf ELS17 シンテーゼ17</li><li>SCOYCO MT068MBF Muscle Bike Farm</li><li>TCX ストリート3 WP</li><li>コミネ BK-095 3Dプリントエアライディングシューズ</li><li>SCOYCO MT107WP FoieGear×SCOYCO</li><li>alpinestars FASTER-3 DRYSTAR</li><li>RSタイチ RSS011 DRYMASTER-FITフープ</li><li>RSタイチ RSS012 フープエアー</li><li>elf EL015 シンテーゼ15</li><li>RSタイチ RSS013 DRYMASTERアロー</li><li>RSタイチ RSS016 DRYMASTERストライカー</li><li>RSタイチ RSS010 DRYMASTER コンバットシューズ</li><li>RSタイチ RSS014 DRYMASTER ブレイクシューズ</li><li>alpinestars CR-X DRYSTAR</li><li>alpinestars STELLA FASTER-3</li><li>クシタニ K-6307 フローシューズ</li><li>ガエルネ G.XENON GORE-TEX</li><li>ガエルネ Gローム GORE-TEX</li><li>SIDI NUCLEUS GTX</li><li>alpinestars CR-8 GORE-TEX BOA</li></ul></section></noscript><!-- /photo-seo-20261228:noscript -->
-<!-- photo-seo-20261228:related --><section class="related wrap" aria-label="関連ページ"><div class="sec-head"><span class="en">RELATED</span><h2>関連ページ</h2></div><ul><li><a href="../../boots/">ブーツ・シューズ比較（カテゴリ総合）</a></li><li><a href="../../boots/boots/">ライディングブーツ比較</a></li></ul></section><!-- /photo-seo-20261228:related -->
+<!-- photo-seo-20261228:related --><section class="related wrap" aria-label="関連ページ"><div class="sec-head"><span class="en">RELATED</span><h2>関連ページ</h2></div><details><summary>関連ページ一覧を見る</summary><ul><li><a href="../../boots/">ブーツ・シューズ比較（カテゴリ総合）</a></li><li><a href="../../boots/boots/">ライディングブーツ比較</a></li></ul></details></section><!-- /photo-seo-20261228:related -->
 <footer><div class="wrap"><nav class="footnav" aria-label="フッターナビゲーション"><a href="../../">トップ</a><a href="../../start/">はじめる</a><a href="../../helmets/">ヘルメット</a><a href="../../gloves/">ライディンググローブ</a><a href="../../jackets/">ライディングジャケット</a><a href="../../pants/">ライディングパンツ</a><a href="../../boots/">ブーツ・シューズ</a><a href="../../rainwear/">レインウェア</a><a href="../../protectors/">プロテクター</a><a href="../../innerwear/">インナーウェア</a><a href="../../bags/">バイク用バッグ</a><a href="../../intercom/">インカム</a><a href="../../smartphone-holder/">スマホホルダー</a><a href="../../boots/boots/">ブーツ比較</a><a href="../../boots/shoes/">シューズ比較</a></nav>
 <p><span class="prtag">PR</span> このサイトには広告リンクが含まれます。</p>
 <p>価格は2026年12月22〜24日・26日確認時点の価格です。価格・在庫・送料・仕様は変わるため、購入前に販売店の販売ページで最新情報をご確認ください。</p>
